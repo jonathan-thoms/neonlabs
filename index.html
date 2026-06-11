@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NeonLabs — An experimental software research collective. We engineer the unknown.">
+  <title>NeonLabs — Engineering the Unknown</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       CUSTOM CURSOR (DOM nodes for physics-cursor.js)
+       ═══════════════════════════════════════════ -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+       ═══════════════════════════════════════════ -->
+  <header class="hero" id="hero">
+    <div class="hero__content">
+      <h1 class="hero__title">We don't build for the market.<br>We engineer the unknown.</h1>
+      <p class="hero__sub">Software as an experiment. We test theories, break limits, and ship unique systems.</p>
+    </div>
+
+    <!-- Black Hole Visual — bleeds off right edge -->
+    <div class="blackhole-container" aria-hidden="true">
+      <div class="blackhole-light-overlay"></div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       THE VAULT (Accordion)
+       Single parent container for event delegation.
+       Each row uses data-vault-index for JS targeting.
+       ═══════════════════════════════════════════ -->
+  <section class="vault" id="vault" aria-label="The Vault — Project Showcase">
+
+    <!-- ROW: UNO -->
+    <article class="vault__row" data-vault-index="0">
+      <div class="vault__row-header">
+        <span class="vault__row-label">// UNO</span>
+        <span class="vault__row-indicator" aria-hidden="true">+</span>
+      </div>
+      <div class="vault__row-body">
+        <div class="vault__row-content">
+          <p class="vault__row-text">
+            A real-time operating system for a custom mechanical keyboard.
+            Firmware written from scratch. No libraries. No abstraction layers.
+            Raw register manipulation, interrupt-driven I/O, and a 1kHz polling
+            rate that makes USB HID look like a suggestion. The board speaks
+            only when spoken to — and it answers in microseconds.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ROW: DOS -->
+    <article class="vault__row" data-vault-index="1">
+      <div class="vault__row-header">
+        <span class="vault__row-label">// DOS</span>
+        <span class="vault__row-indicator" aria-hidden="true">+</span>
+      </div>
+      <div class="vault__row-body">
+        <div class="vault__row-content">
+          <p class="vault__row-text">
+            A generative audio engine that composes ambient soundscapes from
+            weather API data. Temperature maps to key. Humidity controls reverb
+            depth. Wind speed modulates tempo. It never repeats. It never stops.
+            The sky is the composer — we just built the instrument.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ROW: TRES? -->
+    <article class="vault__row" data-vault-index="2">
+      <div class="vault__row-header">
+        <span class="vault__row-label">// TRES?</span>
+        <span class="vault__row-indicator" aria-hidden="true">+</span>
+      </div>
+      <div class="vault__row-body">
+        <div class="vault__row-content">
+          <p class="vault__row-text">
+            We don't know what it is yet. That's the point.
+            If you have an idea that's too strange for a boardroom,
+            too ambitious for a hackathon, and too interesting to ignore —
+            it belongs here.
+          </p>
+          <!-- Brutalist Contact Form -->
+          <form class="vault__form" id="vault-form" action="#" method="POST" autocomplete="off">
+            <div class="vault__form-group">
+              <label class="vault__form-label" for="vault-name">Name</label>
+              <input
+                class="vault__form-input"
+                type="text"
+                id="vault-name"
+                name="name"
+                required
+                spellcheck="false"
+              >
+            </div>
+            <div class="vault__form-group">
+              <label class="vault__form-label" for="vault-contact">Email / Number</label>
+              <input
+                class="vault__form-input"
+                type="text"
+                id="vault-contact"
+                name="contact"
+                required
+                spellcheck="false"
+              >
+            </div>
+            <div class="vault__form-group">
+              <label class="vault__form-label" for="vault-idea">Idea</label>
+              <textarea
+                class="vault__form-textarea"
+                id="vault-idea"
+                name="idea"
+                rows="4"
+                required
+                spellcheck="false"
+              ></textarea>
+            </div>
+            <button class="vault__form-submit" type="submit" id="vault-submit">SUBMIT</button>
+          </form>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════ -->
+  <footer class="site-footer" id="footer">
+    <p class="site-footer__text">
+      NEON STUDIOS: Digital playgrounds. Pushing mechanical and visual boundaries in interactive game design.
+    </p>
+  </footer>
+
+  <!-- Scripts (loaded defer-style at end of body) -->
+  <script src="js/physics-cursor.js"></script>
+  <script src="js/accordion.js"></script>
+
+</body>
+</html>

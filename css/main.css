@@ -1,0 +1,456 @@
+/* ═══════════════════════════════════════════════════════════════
+   NeonLabs — main.css
+   Monochromatic brutalist design system. Zero dependencies.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── DESIGN TOKENS ──────────────────────────────────────────── */
+:root {
+  /* Palette — strict monochromatic */
+  --c-black:        #000000;
+  --c-white:        #FFFFFF;
+  --c-grey-900:     #0a0a0a;
+  --c-grey-850:     #111111;
+  --c-grey-800:     #181818;
+  --c-grey-700:     #222222;
+  --c-grey-500:     #555555;
+  --c-grey-400:     #888888;
+
+  /* Typography */
+  --font-brutal:    'Helvetica Neue', 'Arial Black', Helvetica, Arial, sans-serif;
+  --font-mono:      'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+
+  /* Spacing scale — extreme negative space */
+  --space-xs:       0.5rem;
+  --space-s:        1rem;
+  --space-m:        2rem;
+  --space-l:        4rem;
+  --space-xl:       6rem;
+  --space-2xl:      10rem;
+  --space-3xl:      14rem;
+
+  /* Borders */
+  --border:         1px solid var(--c-white);
+  --border-subtle:  1px solid var(--c-grey-700);
+
+  /* Transitions */
+  --ease-out:       cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-expo:      cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast:  200ms;
+  --duration-mid:   400ms;
+  --duration-slow:  600ms;
+
+  /* Cursor */
+  --cursor-size:    10px;
+  --cursor-ring:    40px;
+}
+
+
+/* ─── RESET ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--c-black);
+  color: var(--c-white);
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  cursor: none;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: none;
+}
+
+::selection {
+  background: var(--c-white);
+  color: var(--c-black);
+}
+
+
+/* ─── CUSTOM CURSOR ──────────────────────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  background-color: var(--c-white);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-ring);
+  height: var(--cursor-ring);
+  border: 1px solid var(--c-white);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
+
+
+/* ─── HERO ───────────────────────────────────────────────────── */
+.hero {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  min-height: 100vh;
+  padding: var(--space-l) var(--space-l) var(--space-l) var(--space-2xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__title {
+  font-family: var(--font-brutal);
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--c-white);
+  margin-bottom: var(--space-l);
+}
+
+.hero__sub {
+  font-family: var(--font-mono);
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
+  line-height: 1.7;
+  color: var(--c-grey-400);
+  max-width: 600px;
+  letter-spacing: 0.02em;
+}
+
+/* Hero content must sit above the black hole */
+.hero__content {
+  max-width: 900px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ─── BLACK HOLE VISUAL ──────────────────────────────────────── */
+.blackhole-container {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 65vw;
+  z-index: 1;
+  transform: translateX(15%);
+  overflow: hidden;
+
+  /* Image */
+  background-image: url('../assets/blackhole.jpg');
+  background-size: cover;
+  background-position: center left;
+  background-repeat: no-repeat;
+
+  /* Seamless fade into #000 on the left edge */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 25%, rgba(0,0,0,0.8) 50%, black 70%);
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 25%, rgba(0,0,0,0.8) 50%, black 70%);
+
+  /* Breathing animation */
+  animation: blackhole-breathe 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes blackhole-breathe {
+  0%   { transform: translateX(15%) scale(1); }
+  100% { transform: translateX(15%) scale(1.02); }
+}
+
+/* ── Reactive Lighting Overlay ── */
+.blackhole-light-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  mix-blend-mode: screen;
+  opacity: 0.12;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 1),
+    transparent 50%
+  );
+}
+
+
+/* ─── THE VAULT (Accordion) ──────────────────────────────────── */
+.vault {
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
+
+.vault__row {
+  display: grid;
+  grid-template-rows: auto 0fr;
+  flex: 1;
+  transition: flex var(--duration-slow) var(--ease-expo),
+              grid-template-rows var(--duration-slow) var(--ease-expo),
+              background-color var(--duration-fast) linear;
+  overflow: hidden;
+}
+
+/* Alternate subtle grey backgrounds for depth */
+.vault__row[data-vault-index="0"] {
+  background-color: var(--c-grey-900);
+}
+
+.vault__row[data-vault-index="1"] {
+  background-color: var(--c-grey-850);
+}
+
+.vault__row[data-vault-index="2"] {
+  background-color: var(--c-grey-800);
+}
+
+/* Expanded state — JS toggles this class */
+.vault__row.is-active {
+  flex: 3;
+  grid-template-rows: auto 1fr;
+  background-color: var(--c-black);
+}
+
+/* Compressed state — applied to siblings when one is active */
+.vault__row.is-compressed {
+  flex: 0.5;
+}
+
+/* ── Row Header ── */
+.vault__row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-m) var(--space-l);
+  cursor: none;
+  user-select: none;
+}
+
+.vault__row-label {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--c-grey-400);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.vault__row.is-active .vault__row-label {
+  color: var(--c-white);
+}
+
+.vault__row-indicator {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  color: var(--c-grey-500);
+  transition: transform var(--duration-mid) var(--ease-expo),
+              color var(--duration-fast) var(--ease-out);
+}
+
+.vault__row.is-active .vault__row-indicator {
+  transform: rotate(45deg);
+  color: var(--c-white);
+}
+
+/* ── Row Body (collapsible) ── */
+.vault__row-body {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.vault__row-content {
+  padding: 0 var(--space-l) var(--space-l);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--duration-mid) var(--ease-out) 100ms,
+              transform var(--duration-mid) var(--ease-expo) 100ms;
+}
+
+.vault__row.is-active .vault__row-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vault__row-text {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  line-height: 1.8;
+  color: var(--c-grey-400);
+  max-width: 680px;
+  letter-spacing: 0.01em;
+}
+
+
+/* ─── BRUTALIST FORM (Tres?) ─────────────────────────────────── */
+.vault__form {
+  display: grid;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+  max-width: 500px;
+}
+
+.vault__form-group {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.vault__form-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-grey-500);
+}
+
+.vault__form-input,
+.vault__form-textarea {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--c-white);
+  background-color: transparent;
+  border-bottom: var(--border);
+  padding: var(--space-xs) 0;
+  letter-spacing: 0.03em;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.vault__form-input:focus,
+.vault__form-textarea:focus {
+  border-bottom-color: var(--c-white);
+}
+
+.vault__form-input::placeholder,
+.vault__form-textarea::placeholder {
+  color: var(--c-grey-700);
+}
+
+.vault__form-textarea {
+  resize: vertical;
+  min-height: 100px;
+  border: var(--border);
+  padding: var(--space-xs);
+}
+
+.vault__form-submit {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--c-black);
+  background-color: var(--c-white);
+  padding: var(--space-s) var(--space-m);
+  border: var(--border);
+  justify-self: start;
+  transition: background-color var(--duration-fast) linear,
+              color var(--duration-fast) linear;
+}
+
+.vault__form-submit:hover {
+  background-color: var(--c-black);
+  color: var(--c-white);
+}
+
+
+/* ─── FOOTER ─────────────────────────────────────────────────── */
+.site-footer {
+  padding: var(--space-xl) var(--space-l);
+  border-top: var(--border);
+}
+
+.site-footer__text {
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1vw, 0.8rem);
+  line-height: 1.8;
+  color: var(--c-grey-500);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  max-width: 600px;
+}
+
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--space-2xl) var(--space-s);
+  }
+
+  .hero__title {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+  }
+
+  .vault__row-header {
+    padding: var(--space-s) var(--space-m);
+  }
+
+  .vault__row-content {
+    padding: 0 var(--space-m) var(--space-m);
+  }
+
+  .site-footer {
+    padding: var(--space-l) var(--space-m);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: var(--space-xl) var(--space-s);
+  }
+
+  .vault__row-header {
+    padding: var(--space-s);
+  }
+
+  .vault__row-content {
+    padding: 0 var(--space-s) var(--space-s);
+  }
+
+  .site-footer {
+    padding: var(--space-m) var(--space-s);
+  }
+}
